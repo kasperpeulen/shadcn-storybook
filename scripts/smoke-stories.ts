@@ -43,7 +43,14 @@ await Promise.all(
           () =>
             document.body.classList.contains("sb-show-errordisplay")
               ? "error"
-              : document.querySelector("#storybook-root")?.childElementCount
+              : // Something of the story has a size: an element without one is
+                // on the page and cannot be seen.
+                [
+                    ...document.querySelectorAll("#storybook-root .preview *"),
+                  ].some((element) => {
+                    const { width, height } = element.getBoundingClientRect()
+                    return width > 1 && height > 1
+                  })
                 ? "rendered"
                 : false,
           undefined,
@@ -56,7 +63,12 @@ await Promise.all(
           .locator("#error-message")
           .innerText()
           .catch(() => "")
-        failures.push({ id, error: pageError ?? (shown || String(outcome)) })
+        failures.push({
+          id,
+          error:
+            pageError ??
+            (shown || (outcome === "timeout" ? "nothing visible" : String(outcome))),
+        })
       }
     }
     await page.close()

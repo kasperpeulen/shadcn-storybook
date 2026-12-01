@@ -1,4 +1,4 @@
-import { Source } from "@storybook/addon-docs/blocks"
+import { Canvas as StoryCanvas, Source } from "@storybook/addon-docs/blocks"
 import { IconInfoCircle } from "@tabler/icons-react"
 import { ExternalLinkIcon, InfoIcon } from "lucide-react"
 import * as React from "react"
@@ -33,8 +33,42 @@ function ComponentSource({ name }: { name?: string }) {
   return code ? <Source code={code} language="tsx" /> : null
 }
 
+/**
+ * Storybook's Canvas, with the props of shadcn's preview on an element around
+ * it. The preview box of the story reads them there. See embed.tsx.
+ */
+function Canvas({
+  of,
+  className,
+  previewClassName,
+  align,
+  direction,
+  chromeLessOnMobile,
+}: {
+  of: React.ComponentProps<typeof StoryCanvas>["of"]
+  className?: string
+  previewClassName?: string
+  align?: string
+  direction?: string
+  chromeLessOnMobile?: boolean
+}) {
+  return (
+    <div
+      data-preview=""
+      data-class-name={className}
+      data-preview-class-name={previewClassName}
+      data-align={align}
+      data-direction={direction}
+      data-chromeless={chromeLessOnMobile ? "" : undefined}
+    >
+      <StoryCanvas of={of} />
+    </div>
+  )
+}
+
 export const docsComponents = {
   Button,
+  Canvas,
   Callout: ({
     icon,
     children,
