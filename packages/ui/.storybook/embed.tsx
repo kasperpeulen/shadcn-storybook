@@ -103,11 +103,25 @@ if (isEmbedded) {
   new ResizeObserver(followHeight).observe(document.body)
 }
 
-// The preview box of shadcn's docs, around the story. The props are those of
-// their <ComponentPreview>.
-export function EmbedPreview({ children }: { children: ReactNode }) {
+// The preview box of shadcn's docs, which every story is rendered in. Many
+// demos are written for it: `w-full max-w-sm` only has a width inside a box
+// that has one.
+//
+// Its props are those of shadcn's <ComponentPreview>. They are data attributes
+// of the element around the story: the iframe in a docs site, and the block
+// around a <Canvas> in Storybook's own docs (see docs-components.tsx).
+export function PreviewBox({
+  canvasElement,
+  children,
+}: {
+  canvasElement: HTMLElement
+  children: ReactNode
+}) {
+  const host = isEmbedded
+    ? frame
+    : canvasElement.closest<HTMLElement>("[data-preview]")
   const { direction, className, align, chromeless, previewClassName } =
-    frame!.dataset
+    host?.dataset ?? {}
 
   return (
     <div dir={direction ?? "ltr"} className={cn("contents", className)}>
@@ -115,7 +129,10 @@ export function EmbedPreview({ children }: { children: ReactNode }) {
         data-align={align ?? "center"}
         data-chromeless={chromeless !== undefined}
         className={cn(
-          "preview relative flex h-72 w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+          "preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+          // A story on its own canvas has no props that say how tall it is,
+          // so there the box grows with it.
+          host ? "h-72" : "min-h-72",
           previewClassName
         )}
       >

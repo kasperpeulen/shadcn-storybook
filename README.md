@@ -77,7 +77,7 @@ pnpm build   # builds the Storybook, then the site into apps/docs/out
 pnpm start   # http://localhost:4000
 ```
 
-To check that every story renders, run `pnpm smoke` after a build. It needs Playwright's Chromium (`pnpm exec playwright install chromium`).
+To check that every story renders something you can see, run `pnpm smoke` after a build. It needs Playwright's Chromium (`pnpm exec playwright install chromium`).
 
 To generate the stories and MDX again from shadcn's repository, with a checkout next to this one:
 

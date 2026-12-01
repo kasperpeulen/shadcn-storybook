@@ -2,5 +2,8 @@
 /next-env.d.ts
 # The built Storybook, copied in by scripts/sync-storybook.mjs.
 /public/storybook
+# The public files of the Storybook project, copied in by the same script.
+/public/avatars
+/public/images
 # Written by `next dev`.
 /AGENTS.md

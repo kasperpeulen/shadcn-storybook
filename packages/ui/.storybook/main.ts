@@ -13,4 +13,6 @@ export default defineMain({
     },
   ],
   framework: "@storybook/react-vite",
+  // Images that stories and pages refer to by absolute path.
+  staticDirs: ["../public"],
 })

@@ -642,7 +642,9 @@ for (const slug of selected) {
   })
 
   const mdx = [
-    `import { Canvas, Meta } from "@storybook/addon-docs/blocks"`,
+    // `Canvas` is not imported: like the other components of a page, whoever
+    // renders the MDX provides it.
+    `import { Meta } from "@storybook/addon-docs/blocks"`,
     "",
     ...[...referenced]
       .sort()
@@ -671,6 +673,28 @@ for (const slug of selected) {
     previewsLeftOut: missing,
   }
 }
+
+/** Copies the files of the docs site's `public` folder that the generated content refers to. */
+function copyPublicFiles() {
+  const generated = fs
+    .readdirSync(outDir)
+    .filter((file) => file.endsWith(".stories.tsx") || file.endsWith(".mdx"))
+    .map((file) => fs.readFileSync(path.join(outDir, file), "utf8"))
+    .join("\n")
+  const paths = new Set(
+    [...generated.matchAll(/["'`](\/[\w./-]+\.(?:png|jpe?g|svg|webp|gif|avif))/g)].map(
+      (match) => match[1]
+    )
+  )
+  for (const file of paths) {
+    const source = path.join(appDir, "public", file)
+    if (!fs.existsSync(source)) continue
+    const target = path.join(uiDir, "public", file)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.copyFileSync(source, target)
+  }
+}
+copyPublicFiles()
 
 const summary = Object.values(report) as {
   stories: number
