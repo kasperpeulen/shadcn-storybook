@@ -1,0 +1,101 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
+
+import * as SliderStories from "./slider.stories"
+
+<Meta of={SliderStories} />
+
+# Slider
+
+An input where the user selects a value from within a given range.
+
+<Canvas of={SliderStories.SliderDemo} />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add slider
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="slider"
+  title="components/ui/slider.tsx"
+  styleName="base-nova"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} />
+```
+
+## Range
+
+Use an array with two values for a range slider.
+
+<Canvas of={SliderStories.SliderRange} />
+
+## Multiple Thumbs
+
+Use an array with multiple values for multiple thumbs.
+
+<Canvas of={SliderStories.SliderMultiple} />
+
+## Vertical
+
+Use `orientation="vertical"` for a vertical slider.
+
+<Canvas of={SliderStories.SliderVertical} />
+
+## Controlled
+
+<Canvas of={SliderStories.SliderControlled} />
+
+## Disabled
+
+Use the `disabled` prop to disable the slider.
+
+<Canvas of={SliderStories.SliderDisabled} />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<Canvas of={SliderStories.SliderRtl} direction="rtl" />
+
+## API Reference
+
+See the [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) documentation.

@@ -1,0 +1,126 @@
+import {
+  type Translations,
+  useTranslation,
+} from "@/components/language-selector"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
+
+import preview from "#.storybook/preview"
+
+const meta = preview.meta({ title: "Components/Skeleton", component: Skeleton })
+
+export const SkeletonDemo = meta.story({
+  name: "Demo",
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Skeleton className="h-12 w-12 rounded-full" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-[250px]" />
+        <Skeleton className="h-4 w-[200px]" />
+      </div>
+    </div>
+  ),
+})
+
+export const SkeletonAvatar = meta.story({
+  name: "Avatar",
+  render: () => (
+    <div className="flex w-fit items-center gap-4">
+      <Skeleton className="size-10 shrink-0 rounded-full" />
+      <div className="grid gap-2">
+        <Skeleton className="h-4 w-[150px]" />
+        <Skeleton className="h-4 w-[100px]" />
+      </div>
+    </div>
+  ),
+})
+
+export const SkeletonCard = meta.story({
+  name: "Card",
+  render: () => (
+    <Card className="w-full max-w-xs">
+      <CardHeader>
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-4 w-1/2" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="aspect-video w-full" />
+      </CardContent>
+    </Card>
+  ),
+})
+
+export const SkeletonText = meta.story({
+  name: "Text",
+  render: () => (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-3/4" />
+    </div>
+  ),
+})
+
+export const SkeletonForm = meta.story({
+  name: "Form",
+  render: () => (
+    <div className="flex w-full max-w-xs flex-col gap-7">
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-4 w-20" />
+        <Skeleton className="h-8 w-full" />
+      </div>
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-8 w-full" />
+      </div>
+      <Skeleton className="h-8 w-24" />
+    </div>
+  ),
+})
+
+export const SkeletonTable = meta.story({
+  name: "Table",
+  render: () => (
+    <div className="flex w-full max-w-sm flex-col gap-2">
+      {Array.from({ length: 5 }).map((_, index) => (
+        <div className="flex gap-4" key={index}>
+          <Skeleton className="h-4 flex-1" />
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+      ))}
+    </div>
+  ),
+})
+
+export const SkeletonRtl = meta.story({
+  name: "Rtl",
+  render: () => {
+    const translations: Translations = {
+      en: {
+        dir: "ltr",
+        values: {},
+      },
+      ar: {
+        dir: "rtl",
+        values: {},
+      },
+      he: {
+        dir: "rtl",
+        values: {},
+      },
+    }
+
+    const { dir } = useTranslation(translations, "ar")
+
+    return (
+      <div className="flex items-center gap-4" dir={dir}>
+        <Skeleton className="h-12 w-12 rounded-full" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-[250px]" />
+          <Skeleton className="h-4 w-[200px]" />
+        </div>
+      </div>
+    )
+  },
+})

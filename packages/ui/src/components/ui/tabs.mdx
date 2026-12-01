@@ -1,0 +1,113 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
+
+import * as TabsStories from "./tabs.stories"
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+A set of layered sections of content—known as tab panels—that are displayed one at a time.
+
+<Canvas of={TabsStories.TabsDemo} previewClassName="h-96" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add tabs
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="tabs"
+  title="components/ui/tabs.tsx"
+  styleName="base-nova"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+```
+
+```tsx showLineNumbers
+<Tabs defaultValue="account" className="w-[400px]">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Make changes to your account here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+</Tabs>
+```
+
+## Composition
+
+Use the following composition to build `Tabs`:
+
+```text
+Tabs
+├── TabsList
+│   ├── TabsTrigger
+│   └── TabsTrigger
+├── TabsContent
+└── TabsContent
+```
+
+## Line
+
+Use the `variant="line"` prop on `TabsList` for a line style.
+
+<Canvas of={TabsStories.TabsLine} />
+
+## Vertical
+
+Use `orientation="vertical"` for vertical tabs.
+
+<Canvas of={TabsStories.TabsVertical} />
+
+## Disabled
+
+<Canvas of={TabsStories.TabsDisabled} />
+
+## Icons
+
+<Canvas of={TabsStories.TabsIcons} />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<Canvas of={TabsStories.TabsRtl} direction="rtl" />
+
+## API Reference
+
+See the [Base UI Tabs](https://base-ui.com/react/components/tabs#api-reference) documentation.

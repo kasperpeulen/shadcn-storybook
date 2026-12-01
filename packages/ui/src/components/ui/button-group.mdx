@@ -1,0 +1,240 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
+
+import * as ButtonGroupStories from "./button-group.stories"
+
+<Meta of={ButtonGroupStories} />
+
+# Button Group
+
+A container that groups related buttons together with consistent styling.
+
+<Canvas of={ButtonGroupStories.ButtonGroupDemo} />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="button-group"
+  title="components/ui/button-group.tsx"
+  styleName="base-nova"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+```
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## Composition
+
+Use the following composition to build a `ButtonGroup`:
+
+```text
+ButtonGroup
+├── Button or Input
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## Accessibility
+
+- The `ButtonGroup` component has the `role` attribute set to `group`.
+- Use <Kbd>Tab</Kbd> to navigate between the buttons in the group.
+- Use `aria-label` or `aria-labelledby` to label the button group.
+
+```tsx showLineNumbers
+<ButtonGroup aria-label="Button group">
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## ButtonGroup vs ToggleGroup
+
+- Use the `ButtonGroup` component when you want to group buttons that perform an action.
+- Use the `ToggleGroup` component when you want to group buttons that toggle a state.
+
+## Orientation
+
+Set the `orientation` prop to change the button group layout.
+
+<Canvas of={ButtonGroupStories.ButtonGroupOrientation} />
+
+## Size
+
+Control the size of buttons using the `size` prop on individual buttons.
+
+<Canvas of={ButtonGroupStories.ButtonGroupSize} />
+
+## Nested
+
+Nest `<ButtonGroup>` components to create button groups with spacing.
+
+<Canvas of={ButtonGroupStories.ButtonGroupNested} />
+
+## Separator
+
+The `ButtonGroupSeparator` component visually divides buttons within a group.
+
+Buttons with variant `outline` do not need a separator since they have a border. For other variants, a separator is recommended to improve the visual hierarchy.
+
+<Canvas of={ButtonGroupStories.ButtonGroupSeparatorDemo} />
+
+## Split
+
+Create a split button group by adding two buttons separated by a `ButtonGroupSeparator`.
+
+<Canvas of={ButtonGroupStories.ButtonGroupSplit} />
+
+## Input
+
+Wrap an `Input` component with buttons.
+
+<Canvas of={ButtonGroupStories.ButtonGroupInput} />
+
+## Input Group
+
+Wrap an `InputGroup` component to create complex input layouts.
+
+<Canvas of={ButtonGroupStories.ButtonGroupInputGroup} />
+
+## Dropdown Menu
+
+Create a split button group with a `DropdownMenu` component.
+
+<Canvas of={ButtonGroupStories.ButtonGroupDropdown} />
+
+## Select
+
+Pair with a `Select` component.
+
+<Canvas of={ButtonGroupStories.ButtonGroupSelect} />
+
+## Popover
+
+Use with a `Popover` component.
+
+<Canvas of={ButtonGroupStories.ButtonGroupPopover} />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<Canvas of={ButtonGroupStories.ButtonGroupRtl} direction="rtl" />
+
+## API Reference
+
+### ButtonGroup
+
+The `ButtonGroup` component is a container that groups related buttons together with consistent styling.
+
+| Prop          | Type                         | Default        |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+Nest multiple button groups to create complex layouts with spacing. See the [nested](#nested) example for more details.
+
+```tsx
+<ButtonGroup>
+  <ButtonGroup />
+  <ButtonGroup />
+</ButtonGroup>
+```
+
+### ButtonGroupSeparator
+
+The `ButtonGroupSeparator` component visually divides buttons within a group.
+
+| Prop          | Type                         | Default      |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <ButtonGroupSeparator />
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+### ButtonGroupText
+
+Use this component to display text within a button group.
+
+| Prop     | Type                 | Default |
+| -------- | -------------------- | ------- |
+| `render` | `React.ReactElement` |         |
+
+```tsx
+<ButtonGroup>
+  <ButtonGroupText>Text</ButtonGroupText>
+  <Button>Button</Button>
+</ButtonGroup>
+```
+
+Use the `render` prop to render a custom component as the text, for example a label.
+
+```tsx showLineNumbers
+import { ButtonGroupText } from "@/components/ui/button-group"
+import { Label } from "@/components/ui/label"
+
+export function ButtonGroupTextDemo() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText render={<Label htmlFor="name" />}>Text</ButtonGroupText>
+      <Input placeholder="Type something here..." id="name" />
+    </ButtonGroup>
+  )
+}
+```
