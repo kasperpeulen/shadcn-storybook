@@ -1,5 +1,6 @@
-import { getSource } from "@/lib/source"
+import { getFirstPreviews, getSource } from "@/lib/source"
 import { DocsSidebar } from "@/components/docs-sidebar"
+import { StoryPreloader } from "@/components/story-preloader"
 import { SidebarProvider } from "@/registry/new-york-v4/ui/sidebar"
 
 export default async function DocsLayout({
@@ -19,6 +20,7 @@ export default async function DocsLayout({
           } as React.CSSProperties
         }
       >
+        <StoryPreloader previews={await getFirstPreviews()} />
         <DocsSidebar tree={source.pageTree} />
         <div className="h-full w-full">{children}</div>
       </SidebarProvider>

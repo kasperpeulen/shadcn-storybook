@@ -1,4 +1,4 @@
-import { compile, run } from "@mdx-js/mdx"
+import { compile, createProcessor, run } from "@mdx-js/mdx"
 import { mdxPreset } from "fumadocs-core/content/mdx/preset-runtime"
 import type { StructuredData } from "fumadocs-core/mdx-plugins"
 import type { TOCItemType } from "fumadocs-core/toc"
@@ -11,6 +11,7 @@ import { visit } from "unist-util-visit"
 
 import { transformers } from "@/lib/highlight-code"
 import type { PageData } from "@/lib/source"
+import { PRIORITY, type Inputs } from "@/lib/story-frames"
 import { resolveStory } from "@/lib/storybook"
 
 // Storybook MDX can import any module of its project. This site compiles the
@@ -73,7 +74,9 @@ export async function compileMdx(page: PageData) {
 //   the site (see mdx-components.tsx). Imports of other modules than stories
 //   and doc blocks are recorded in `imports`;
 // - <Meta> renders nothing;
-// - <Canvas of={ButtonStories.Demo} /> becomes <Canvas storyId="..." />.
+// - <Canvas of={ButtonStories.Demo} /> becomes <Canvas storyId="..." />, and
+//   the first ones of a page get `priority`: they are what a reader sees
+//   first.
 function remarkStorybook({
   docPath,
   imports,
@@ -113,7 +116,7 @@ function remarkStorybook({
     })
 
     await Promise.all(
-      canvasesOf(tree).map(async (node) => {
+      canvasesOf(tree).map(async (node, index) => {
         const storyId = await storyOf(node, storiesModules, docPath)
         node.attributes = [
           ...node.attributes.filter(
@@ -121,6 +124,9 @@ function remarkStorybook({
               attribute.type !== "mdxJsxAttribute" || attribute.name !== "of"
           ),
           { type: "mdxJsxAttribute", name: "storyId", value: storyId },
+          ...(index < PRIORITY
+            ? [{ type: "mdxJsxAttribute" as const, name: "priority" }]
+            : []),
         ]
       })
     )
@@ -176,4 +182,33 @@ function storyOf(
     )
   }
   return resolveStory(docPath, specifier, exportName)
+}
+
+/**
+ * The first previews of a page, as the inputs of their iframes. The site
+ * prepares these before the page is opened. See lib/story-frames.ts.
+ */
+export async function firstPreviews(page: PageData): Promise<Inputs[]> {
+  const tree = createProcessor({ format: "mdx" }).parse(page.body) as Root
+  const storiesModules = storiesModulesOf(tree)
+
+  return Promise.all(
+    canvasesOf(tree)
+      .slice(0, PRIORITY)
+      .map(async (node) => {
+        const text = (name: string) => {
+          const value = attributeOf(node, name)
+          return typeof value === "string" ? value : undefined
+        }
+        return {
+          story: await storyOf(node, storiesModules, page.storybook?.path),
+          className: text("className"),
+          previewClassName: text("previewClassName"),
+          align: text("align") as Inputs["align"],
+          direction: text("direction") as Inputs["direction"],
+          chromeless:
+            attributeOf(node, "chromeLessOnMobile") === undefined ? undefined : "",
+        }
+      })
+  )
 }

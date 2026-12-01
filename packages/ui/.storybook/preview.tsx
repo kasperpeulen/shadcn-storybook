@@ -1,3 +1,4 @@
+import type * as React from "react"
 import addonDocs from "@storybook/addon-docs"
 import { definePreview } from "@storybook/react-vite"
 import { Toaster as SonnerToaster } from "sonner"
@@ -5,6 +6,7 @@ import { Toaster as SonnerToaster } from "sonner"
 import "../src/index.css"
 
 import { Toaster } from "../src/components/ui/toast"
+import { EmbedPreview, isEmbedded } from "./embed"
 
 export default definePreview({
   addons: [addonDocs()],
@@ -17,8 +19,18 @@ export default definePreview({
         <SonnerToaster position="top-center" />
       </>
     ),
+    // Embedded in a docs page, the page's preview box is the layout.
+    ...(isEmbedded
+      ? [
+          (Story: React.ComponentType) => (
+            <EmbedPreview>
+              <Story />
+            </EmbedPreview>
+          ),
+        ]
+      : []),
   ],
   parameters: {
-    layout: "centered",
+    layout: isEmbedded ? "fullscreen" : "centered",
   },
 })

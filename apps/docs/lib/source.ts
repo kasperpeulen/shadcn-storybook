@@ -1,7 +1,8 @@
 import type { StructuredData } from "fumadocs-core/mdx-plugins"
 import { loader, source, type MetaData } from "fumadocs-core/source"
 
-import { compileMdx } from "@/lib/mdx"
+import { compileMdx, firstPreviews } from "@/lib/mdx"
+import type { Inputs } from "@/lib/story-frames"
 import { getStorybook, type DocsPage } from "@/lib/storybook"
 
 // The components index is the one page that is not authored in Storybook: it
@@ -81,3 +82,19 @@ export type Source = Awaited<ReturnType<typeof load>>
 // Once per process, like getStorybook.
 let loaded: ReturnType<typeof load> | undefined
 export const getSource = () => (loaded ??= load())
+
+async function loadPreviews() {
+  const source = await getSource()
+  const entries = await Promise.all(
+    source
+      .getPages()
+      .map(async (page) => [page.url, await firstPreviews(page.data)] as const)
+  )
+  return Object.fromEntries(
+    entries.filter(([, previews]) => previews.length > 0)
+  ) satisfies Record<string, Inputs[]>
+}
+
+/** The first previews of every page, by pathname. */
+let previews: ReturnType<typeof loadPreviews> | undefined
+export const getFirstPreviews = () => (previews ??= loadPreviews())
