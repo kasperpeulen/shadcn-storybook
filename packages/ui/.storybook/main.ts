@@ -1,7 +1,16 @@
 import { defineMain } from "@storybook/react-vite/node"
+import remarkGfm from "remark-gfm"
 
 export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
-  addons: ["@storybook/addon-docs"],
+  addons: [
+    {
+      name: "@storybook/addon-docs",
+      // The pages use GitHub-flavored Markdown (tables), which MDX leaves out by default.
+      options: {
+        mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } },
+      },
+    },
+  ],
   framework: "@storybook/react-vite",
 })

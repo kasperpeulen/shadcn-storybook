@@ -6,6 +6,7 @@ import { Toaster as SonnerToaster } from "sonner"
 import "../src/index.css"
 
 import { Toaster } from "../src/components/ui/toast"
+import { docsComponents } from "./docs-components"
 import { EmbedPreview, isEmbedded } from "./embed"
 
 export default definePreview({
@@ -32,5 +33,7 @@ export default definePreview({
   ],
   parameters: {
     layout: isEmbedded ? "fullscreen" : "centered",
+    // Storybook's types do not know `components`, the MDX components of its docs pages.
+    docs: { components: docsComponents } as object,
   },
 })
