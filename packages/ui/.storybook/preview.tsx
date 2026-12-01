@@ -3,6 +3,7 @@ import { definePreview } from "@storybook/react-vite"
 import { Toaster as SonnerToaster } from "sonner"
 
 import "../src/index.css"
+import "./shadcn-docs.css"
 
 import { Toaster } from "../src/components/ui/toast"
 import { docsComponents } from "./docs-components"
