@@ -86,8 +86,10 @@ export function StoryFrame({
       ref={slot}
       // The height of shadcn's preview box, so the page does not move when
       // the story arrives. `h-auto` is only known once the story has rendered.
+      // It is that box for the page: a page that sets the height from the
+      // outside, with a class such as `[&_.preview]:h-auto`, reaches it here.
       className={cn(
-        "h-72 overflow-hidden",
+        "preview h-72 overflow-hidden",
         previewClassName
           ?.split(/\s+/)
           .filter((name) => /(^|:)(min-|max-)?h-/.test(name))
