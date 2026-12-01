@@ -10,6 +10,7 @@ import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
 import { CodeTabs } from "@/components/code-tabs"
 import { ComponentSource } from "@/components/component-source"
 import { ComponentsList } from "@/components/components-list"
+import { StoryPreview } from "@/components/story-preview"
 import { CopyButton } from "@/components/copy-button"
 import { getIconForLanguageExtension } from "@/components/icons"
 import {
@@ -317,6 +318,7 @@ export const mdxComponents = {
   CodeTabs,
   // Storybook's doc blocks. <Meta> and the `of` references are handled when
   // the MDX is compiled, see lib/mdx.ts.
+  Canvas: StoryPreview,
   ComponentSource,
   CodeCollapsibleWrapper,
   ComponentsList,

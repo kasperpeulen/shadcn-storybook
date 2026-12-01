@@ -1,0 +1,27 @@
+/* Embedded mode: the story is part of the docs page around it. See embed.tsx. */
+
+html[data-embed],
+html[data-embed] body {
+  background: transparent;
+}
+
+/* The iframe is as wide as the page, but only the part over the preview box
+   of the page is visible. The body is that visible part. `contain` makes it
+   the containing block of fixed elements, so overlays stay inside it too. */
+html[data-embed] body {
+  contain: layout;
+  width: var(--embed-width, 100%);
+  margin: 0 auto 0 0;
+
+  /* What a story inherits from the docs page when it is rendered inline. */
+  font-size: 15px;
+  line-height: 1.75;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-embed][data-pending] body {
+  visibility: hidden;
+}
