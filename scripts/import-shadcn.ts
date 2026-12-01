@@ -689,7 +689,10 @@ function copyPublicFiles() {
   )
   for (const file of paths) {
     const source = path.join(appDir, "public", file)
-    if (!fs.existsSync(source)) continue
+    if (!fs.existsSync(source)) {
+      console.warn(`Not in shadcn's public folder, so it will not load: ${file}`)
+      continue
+    }
     const target = path.join(uiDir, "public", file)
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.copyFileSync(source, target)
