@@ -1,0 +1,10 @@
+node_modules
+dist
+storybook-static
+.next
+*.tsbuildinfo
+.DS_Store
+.vercel
+# Written by `pnpm --filter @shadcn-storybook/docs screenshots`.
+apps/docs/.screenshots/
+.env*

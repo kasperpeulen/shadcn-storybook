@@ -1,0 +1,22 @@
+{
+  "name": "shadcn-storybook",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "sirv": "^3.0.2",
+    "ts-morph": "^28.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "build": "pnpm --filter @shadcn-storybook/ui build-storybook && pnpm --filter @shadcn-storybook/docs build",
+    "start": "pnpm --filter @shadcn-storybook/docs start",
+    "import:shadcn": "tsx scripts/import-shadcn.ts",
+    "smoke": "tsx scripts/smoke-stories.ts",
+    "typecheck": "tsc && pnpm -r typecheck"
+  }
+}

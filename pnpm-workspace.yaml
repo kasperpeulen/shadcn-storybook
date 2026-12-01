@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - apps/*
+
+allowBuilds:
+  esbuild: true
+  msw: false
+
+# One version of the React types: with two, the types of a package can disagree with the JSX of
+# the project that uses it.
+overrides:
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0
