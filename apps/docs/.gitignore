@@ -1,0 +1,6 @@
+/out
+/next-env.d.ts
+# The built Storybook, copied in by scripts/sync-storybook.mjs.
+/public/storybook
+# Written by `next dev`.
+/AGENTS.md
