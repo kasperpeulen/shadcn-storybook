@@ -642,9 +642,10 @@ for (const slug of selected) {
   })
 
   const mdx = [
-    // `Canvas` is not imported: like the other components of a page, whoever
-    // renders the MDX provides it.
-    `import { Meta } from "@storybook/addon-docs/blocks"`,
+    // The import of `Canvas` is needed although Storybook renders the one of
+    // `docs.components` in its place: without it that one renders itself
+    // twice, and the box of the story reads the inner one, which has no props.
+    `import { Canvas, Meta } from "@storybook/addon-docs/blocks"`,
     "",
     ...[...referenced]
       .sort()
