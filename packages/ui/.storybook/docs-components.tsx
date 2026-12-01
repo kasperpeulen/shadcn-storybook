@@ -34,8 +34,9 @@ function ComponentSource({ name }: { name?: string }) {
 }
 
 /**
- * Storybook's Canvas, with the props of shadcn's preview on an element around
- * it. The preview box of the story reads them there. See embed.tsx.
+ * Storybook renders this in place of its own Canvas. It is that Canvas, with
+ * the props of shadcn's preview on an element around it, where the preview box
+ * of the story reads them. See embed.tsx.
  */
 function Canvas({
   of,
@@ -44,6 +45,7 @@ function Canvas({
   align,
   direction,
   chromeLessOnMobile,
+  hideCode,
 }: {
   of: React.ComponentProps<typeof StoryCanvas>["of"]
   className?: string
@@ -51,6 +53,7 @@ function Canvas({
   align?: string
   direction?: string
   chromeLessOnMobile?: boolean
+  hideCode?: boolean
 }) {
   return (
     <div
@@ -61,7 +64,7 @@ function Canvas({
       data-direction={direction}
       data-chromeless={chromeLessOnMobile ? "" : undefined}
     >
-      <StoryCanvas of={of} />
+      <StoryCanvas of={of} sourceState={hideCode ? "none" : undefined} />
     </div>
   )
 }
