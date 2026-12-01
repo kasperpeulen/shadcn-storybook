@@ -1,0 +1,71 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
+
+import * as TypographyStories from "./typography.stories"
+
+<Meta of={TypographyStories} />
+
+# Typography
+
+Styles for headings, paragraphs, lists, etc.
+
+We do not ship any typography styles by default. This page is an example of how you can use utility classes to style your text.
+
+<Canvas of={TypographyStories.TypographyDemo} className="[&_.preview]:h-auto!" hideCode />
+
+## h1
+
+<Canvas of={TypographyStories.TypographyH1} />
+
+## h2
+
+<Canvas of={TypographyStories.TypographyH2} />
+
+## h3
+
+<Canvas of={TypographyStories.TypographyH3} />
+
+## h4
+
+<Canvas of={TypographyStories.TypographyH4} />
+
+## p
+
+<Canvas of={TypographyStories.TypographyP} />
+
+## blockquote
+
+<Canvas of={TypographyStories.TypographyBlockquote} />
+
+## table
+
+<Canvas of={TypographyStories.TypographyTable} />
+
+## list
+
+<Canvas of={TypographyStories.TypographyList} />
+
+## Inline code
+
+<Canvas of={TypographyStories.TypographyInlineCode} />
+
+## Lead
+
+<Canvas of={TypographyStories.TypographyLead} />
+
+## Large
+
+<Canvas of={TypographyStories.TypographyLarge} />
+
+## Small
+
+<Canvas of={TypographyStories.TypographySmall} />
+
+## Muted
+
+<Canvas of={TypographyStories.TypographyMuted} />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<Canvas of={TypographyStories.TypographyRtl} direction="rtl" className="[&_.preview]:h-auto!" />
